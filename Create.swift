@@ -29,7 +29,7 @@ extension DataManager
             }
             else
             {
-                print("Database created/connected to at: \(filePath.absoluteString)")
+                print("Database created/connected to at: \(filePath.absoluteString.removingPercentEncoding ?? "")")
                 return db
             }
         }
