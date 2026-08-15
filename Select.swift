@@ -44,7 +44,7 @@ extension DataManager
         //If the query can be prepared (run) in the database
         if let statement = prepare(query)
         {
-            //Bind the search to to the ? in the WHERE clause of the query in the form of text
+            //Bind the search to the ? in the WHERE clause of the query in the form of text
             while rowExists(in: statement)
             {
                 //Get the values from the columns in the query
