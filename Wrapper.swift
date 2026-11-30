@@ -35,6 +35,15 @@ extension DataManager
         
         return statement
     }
+
+    func printPreparedStatement(_ statement: OpaquePointer)
+    {
+        if let expandedSQL = sqlite3_expanded_sql(statement)
+        {
+            print(String(cString: expandedSQL))
+            sqlite3_free(expandedSQL)
+        }
+    }
     
     //Bind a value to the ? in the query of a statement
     func bind(value: Value, to index: Int32, in statement: OpaquePointer)
