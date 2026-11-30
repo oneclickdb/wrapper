@@ -103,4 +103,36 @@ extension DataManager
             await createTable(table)
         }
     }
+
+    //Add a column to existing table
+    func addColumn(name: String, type: String, table: String)
+    {
+        let query = "ALTER TABLE \(table) ADD \(name) \(type)"
+        
+        var columnDoesNotExists = true
+        
+        if let statement = prepare("PRAGMA table_info(\(table))")
+        {
+            while rowExists(in: statement)
+            {
+                if getValue(column: 2, in: statement).text == name
+                {
+                    columnDoesNotExists = false
+                }
+            }
+            
+            close(statement)
+        }
+        
+        guard columnDoesNotExists else { print("Column \(name) exists in \(table)"); return }
+        
+        if let statement = prepare(query)
+        {
+            runQuery(statement)
+            
+            close(statement)
+            
+            print("Added column \(name) of type \(type) to \(table)")
+        }
+    }
 }
