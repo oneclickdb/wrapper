@@ -9,6 +9,19 @@ import Foundation
 
 extension DataManager
 {
+    //Delete a table entirely
+    func dropTable(named tableName: String)
+    {
+        let query = "DROP TABLE IF EXISTS " + tableName
+        
+        if let statement = prepare(query)
+        {
+            runQuery(statement)
+            
+            close(statement)
+        }
+    }
+    
     func deleteRecord(id: Int, in table: String)
     {
         let query = "DELETE FROM \(table) WHERE id = \(id)"
