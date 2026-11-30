@@ -18,13 +18,18 @@ extension DataManager
         {
             let query = "SELECT COUNT(*) from \(tableName)"
          
-            //
             if let statement = prepare(query)
             {
-                while rowExists(in: statement)
+                var count = 0
+                
+                if rowExists(in: statement)
                 {
-                    return getValue(column: 1, in: statement).integer
+                    count = getValue(column: 1, in: statement).integer
                 }
+                
+                close(statement)
+                
+                return count
             }
         }
         
