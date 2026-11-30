@@ -31,6 +31,8 @@ extension DataManager
             runQuery(statement)
             
             print("Deleted row \(id) from \(table)")
+
+            close(statement)
         }
     }
     
@@ -43,6 +45,8 @@ extension DataManager
             runQuery(statement)
             
             print("Deleted rows \(ids.singleInteger) from \(table)")
+            
+            close(statement)
         }
     }
     
@@ -56,6 +60,8 @@ extension DataManager
             runQuery(statement)
             
             print("Deleted all data in the table \(tableName)")
+
+            close(statement)
         }
     }
 }
